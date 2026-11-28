@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Pharmacy Open House: ค้นหาสายเภสัชกรที่ใช่ในตัวคุณ</title>
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            pharma: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'pop': 'pop 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+            'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(4deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(16px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f4f9f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Soft mesh medical background */
+    .bg-medical-mesh {
+      background-color: #f0f9ff;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
+        radial-gradient(at 80% 85%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+    }
+
+    /* Glass card effect */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    /* Custom scrollbar for modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Option card transition */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-card:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body class="bg-medical-mesh min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- Decorative Floating SVG Molecules/Pills -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg class="absolute -top-6 -left-6 w-36 h-36 text-teal-500/10 animate-float" viewBox="0 0 100 100" fill="currentColor">
+      <rect x="25" y="10" width="50" height="80" rx="25" transform="rotate(35 50 50)" />
+    </svg>
+    <svg class="absolute top-1/4 -right-8 w-44 h-44 text-sky-500/10 animate-float-delayed" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6">
+      <polygon points="60,15 99,37.5 99,82.5 60,105 21,82.5 21,37.5" />
+      <circle cx="60" cy="60" r="14" fill="currentColor" />
+    </svg>
+    <svg class="absolute bottom-12 left-4 w-28 h-28 text-indigo-500/10 animate-float" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M40 15h20v25h25v20H60v25H40V60H15V40h25V15z" />
+    </svg>
+  </div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto px-4 py-6 sm:py-10 flex-grow flex flex-col justify-center">
+
+    <!-- ========================================== -->
+    <!-- 1. WELCOME SCREEN                          -->
+    <!-- ========================================== -->
+    <section id="welcome-screen" class="animate-slide-up">
+      <div class="glass-panel rounded-3xl shadow-xl shadow-teal-900/5 p-6 sm:p-8 text-center relative overflow-hidden">
+        <!-- Top Decorative Accent Line -->
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-400 via-sky-500 to-indigo-500"></div>
+
+        <!-- Event Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-700 text-xs sm:text-sm font-medium mb-5">
+          <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+          <span>Pharmacy Open House • Career Quiz</span>
+        </div>
+
+        <!-- Hero Emblem -->
+        <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 p-0.5 shadow-lg shadow-teal-500/25">
+          <div class="w-full h-full bg-white/95 rounded-[14px] flex items-center justify-center">
+            <svg class="w-11 h-11 text-teal-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z" />
+              <path d="m8.5 8.5 7 7" />
+              <path d="M16 3v4" />
+              <path d="M14 5h4" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight mb-3">
+          ค้นหา<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-sky-600">สายเภสัชกร</span><br class="sm:hidden" />ที่ใช่ในตัวคุณ
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          แบบทดสอบสถานการณ์ 15 ข้อ (ใช้เวลาประมาณ 2 นาที)<br />
+          วิเคราะห์จุดแข็งและสไตล์การทำงานแบบถ่วงน้ำหนักละเอียด<br />
+          เพื่อค้นหาสายงานเภสัชกรทั้ง 8 สายที่ตรงกับคุณที่สุด
+        </p>
+
+        <!-- Quick Info Pills -->
+        <div class="grid grid-cols-3 gap-2 mb-6 text-xs">
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-2.5">
+            <div class="font-bold text-slate-800 text-sm">15 ข้อ</div>
+            <div class="text-slate-500">สถานการณ์ใกล้ตัว</div>
+          </div>
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-2.5">
+            <div class="font-bold text-slate-800 text-sm">8 สายงาน</div>
+            <div class="text-slate-500">วิเคราะห์เจาะลึก</div>
+          </div>
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-2.5">
+            <div class="font-bold text-slate-800 text-sm">IG Story</div>
+            <div class="text-slate-500">การ์ดพร้อมแชร์</div>
+          </div>
+        </div>
+
+        <!-- Nickname Input -->
+        <div class="text-left mb-6">
+          <label for="nickname-input" class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5 ml-1">
+            ชื่อเล่นของคุณ <span class="text-slate-400 font-normal">(ไม่บังคับ • แสดงบนการ์ดผลลัพธ์)</span>
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="nickname-input"
+              maxlength="24"
+              placeholder="เช่น น้องมินท์, น้องภูมิ..."
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition shadow-sm"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-3">
+          <button
+            id="start-quiz-btn"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-teal-600/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>เริ่มทำแบบทดสอบ</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="openTracksModal()"
+            class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>ดูข้อมูล 8 สายงานเภสัชกร</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. QUIZ SCREEN                             -->
+    <!-- ========================================== -->
+    <section id="quiz-screen" class="hidden">
+      <div class="glass-panel rounded-3xl shadow-xl shadow-teal-900/5 p-5 sm:p-7">
+        <!-- Top Navigation & Progress -->
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <button
+            id="prev-question-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span id="prev-btn-label">ย้อนกลับ</span>
+          </button>
+
+          <div class="text-xs sm:text-sm font-semibold text-teal-700 bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full">
+            ข้อที่ <span id="current-q-num">1</span> / 15
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6 p-0.5">
+          <div
+            id="quiz-progress-bar"
+            class="h-full bg-gradient-to-r from-teal-500 to-sky-500 rounded-full transition-all duration-300 ease-out"
+            style="width: 6.67%"
+          ></div>
+        </div>
+
+        <!-- Question Card Content -->
+        <div id="question-container" class="animate-pop">
+          <div class="mb-5">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-600 mb-1.5">
+              สถานการณ์จำลอง #<span id="q-badge-num">1</span>
+            </span>
+            <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+              <!-- Question injected here -->
+            </h2>
+          </div>
+
+          <!-- Options Container -->
+          <div id="options-container" class="space-y-3">
+            <!-- Option buttons injected here -->
+          </div>
+
+          <!-- Submit Button Container (Shown on Q15) -->
+          <div id="submit-quiz-wrapper" class="hidden mt-6 pt-4 border-t border-slate-100">
+            <button
+              id="submit-quiz-btn"
+              type="button"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-teal-600/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>ดูผลลัพธ์ของฉัน</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. RESULT SCREEN                           -->
+    <!-- ========================================== -->
+    <section id="result-screen" class="hidden space-y-5 animate-slide-up">
+
+      <!-- Helper Hint for IG Story -->
+      <div class="flex items-center justify-between px-2 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5 font-medium text-teal-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>แคปหน้าจอการ์ดด้านล่างแชร์ลง IG Story ได้เลย!</span>
+        </span>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- SHAREABLE IG STORY RESULT CARD           -->
+      <!-- ======================================== -->
+      <div id="ig-story-card" class="rounded-3xl bg-white shadow-2xl shadow-slate-900/10 border border-slate-100 overflow-hidden relative">
+        <!-- Dynamic Colored Top Banner -->
+        <div id="result-card-banner" class="p-6 sm:p-7 text-white relative overflow-hidden bg-gradient-to-br from-sky-500 to-blue-600">
+          <!-- Subtle Decorative Circles -->
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
+          <div class="absolute -left-6 -bottom-10 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+
+          <!-- Header Row: Open House Tag + Nickname -->
+          <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+            <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-semibold tracking-wide uppercase">
+              Pharmacy Open House
+            </span>
+            <span id="result-nickname-badge" class="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm text-xs font-medium truncate max-w-[170px]">
+              ผลลัพธ์ของคุณ
+            </span>
+          </div>
+
+          <!-- Primary Match Emblem & Title -->
+          <div class="flex items-center gap-4 relative z-10">
+            <div id="result-primary-icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0 shadow-inner">
+              <!-- Dynamic SVG icon -->
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-white/85 mb-0.5">สายเภสัชกรที่ใช่สำหรับคุณคือ</div>
+              <h2 id="result-primary-title" class="text-xl sm:text-2xl font-bold leading-tight">
+                <!-- Thai Title -->
+              </h2>
+              <p id="result-primary-en" class="text-xs text-white/80 font-normal mt-0.5 truncate">
+                <!-- English Title -->
+              </p>
+            </div>
+          </div>
+
+          <!-- Catchy Nickname Pill + Weighted Score -->
+          <div class="mt-4 pt-3.5 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 relative z-10">
+            <div class="text-sm sm:text-base font-semibold">
+              ฉายา: <span id="result-primary-alias" class="underline decoration-white/50 underline-offset-4"></span>
+            </div>
+            <div class="text-xs font-semibold bg-white text-slate-800 px-3 py-1 rounded-full shadow-sm">
+              คะแนน <span id="result-primary-score" class="font-bold text-teal-700">0.00</span> คะแนน
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Primary Strengths & Recommended Subjects -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">จุดเด่นและสไตล์การทำงาน</h3>
+            <p id="result-primary-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              <!-- Description -->
+            </p>
+            <div class="mt-2.5 inline-flex flex-wrap items-center gap-1.5 text-xs bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5 text-slate-600">
+              <span class="font-semibold text-teal-700">ทักษะ/วิชาที่เด่น:</span>
+              <span id="result-primary-skills"></span>
+            </div>
+          </div>
+
+          <!-- Secondary Match Box -->
+          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-slate-50 to-teal-50/40 border border-slate-200/70">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold text-teal-700 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <span>สายรองที่ต่อยอดได้ (Secondary Match)</span>
+              </span>
+              <span id="result-secondary-score" class="text-xs font-bold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">
+                0.00 คะแนน
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <span id="secondary-dot" class="w-3 h-3 rounded-full shrink-0"></span>
+              <span id="result-secondary-title" class="text-sm font-bold text-slate-800"></span>
+            </div>
+            <p id="result-combo-insight" class="text-xs text-slate-600 mt-1 leading-relaxed">
+              <!-- Combo insight -->
+            </p>
+          </div>
+
+          <!-- 3-Cluster Normalized Comparison inside IG Card -->
+          <div class="pt-1 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">สัดส่วนแนวโน้ม 3 กลุ่มหลัก</span>
+              <span class="text-[11px] text-slate-400">Weighted Cluster %</span>
+            </div>
+
+            <!-- 3-Segment Stacked Progress Bar -->
+            <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex p-0.5 gap-0.5">
+              <div id="ig-care-bar" class="h-full bg-gradient-to-r from-teal-400 to-emerald-500 rounded-l-full transition-all duration-700" style="width: 34%"></div>
+              <div id="ig-ind-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-700" style="width: 33%"></div>
+              <div id="ig-biz-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 rounded-r-full transition-all duration-700" style="width: 33%"></div>
+            </div>
+
+            <!-- 3 Legend Pills -->
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+              <div class="bg-teal-50/80 border border-teal-100 rounded-xl py-1.5 px-1">
+                <div class="text-teal-700 font-medium truncate">บริบาล (H+C)</div>
+                <div id="ig-care-pct" class="font-bold text-teal-900 text-xs sm:text-sm">34%</div>
+              </div>
+              <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl py-1.5 px-1">
+                <div class="text-indigo-700 font-medium truncate">อุตสาหการ (P+Q+R)</div>
+                <div id="ig-ind-pct" class="font-bold text-indigo-900 text-xs sm:text-sm">33%</div>
+              </div>
+              <div class="bg-amber-50/80 border border-amber-100 rounded-xl py-1.5 px-1">
+                <div class="text-amber-700 font-medium truncate">ธุรกิจ/อย. (M+E+A)</div>
+                <div id="ig-biz-pct" class="font-bold text-amber-900 text-xs sm:text-sm">33%</div>
+              </div>
+            </div>
+
+            <div id="ig-cluster-tagline" class="text-center text-xs font-medium text-slate-600 pt-0.5">
+              <!-- Short cluster summary -->
+            </div>
+          </div>
+
+          <!-- Google Sheets Sync Status Badge -->
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-center">
+            <div id="sheets-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-500 transition-all">
+              <span id="sheets-sync-spinner" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span id="sheets-sync-text">กำลังบันทึกข้อมูลสถิติ...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- ALL 8 TRACKS WEIGHTED SCORE RANKING      -->
+      <!-- ======================================== -->
+      <div class="glass-panel rounded-3xl shadow-lg shadow-slate-900/5 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800">อันดับคะแนนละเอียดทั้ง 8 สายงาน</h3>
+            <p class="text-xs text-slate-500">คำนวณแบบถ่วงน้ำหนักรายข้อและสายหลัก/รอง (ทศนิยม 2 ตำแหน่ง)</p>
+          </div>
+        </div>
+
+        <div id="all-scores-chart" class="space-y-3">
+          <!-- Horizontal bars injected here -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- DETAILED CLUSTER ANALYSIS CARD           -->
+      <!-- ======================================== -->
+      <div class="glass-panel rounded-3xl shadow-lg shadow-slate-900/5 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800">วิเคราะห์เจาะลึก 3 กลุ่มสายวิชาชีพ</h3>
+            <p class="text-xs text-slate-500">เปรียบเทียบระดับความเข้มข้นของแต่ละกลุ่ม (Normalized Intensity)</p>
+          </div>
+        </div>
+
+        <!-- 3 Cluster Cards -->
+        <div class="space-y-2.5">
+          <!-- Care Cluster -->
+          <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200/70">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs sm:text-sm font-bold text-teal-800">1. สายบริบาลเภสัชกรรม (H + C)</span>
+              <span id="care-intensity-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-600 text-white">0%</span>
+            </div>
+            <div class="text-[11px] text-teal-700/80 mb-2">เภสัชกรโรงพยาบาล + เภสัชกรร้านขายยา</div>
+            <div class="w-full h-2 bg-teal-200/60 rounded-full overflow-hidden">
+              <div id="care-intensity-bar" class="h-full bg-teal-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-1.5">
+              คะแนนรวมกลุ่ม: <span id="care-raw-score" class="font-semibold">0.00</span> คะแนน
+            </div>
+          </div>
+
+          <!-- Industrial Cluster -->
+          <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/70">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs sm:text-sm font-bold text-indigo-800">2. สายอุตสาหการเภสัชกรรม (P + Q + R)</span>
+              <span id="ind-intensity-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">0%</span>
+            </div>
+            <div class="text-[11px] text-indigo-700/80 mb-2">ฝ่ายผลิตโรงงาน + QA/QC + วิจัยและพัฒนา (R&amp;D)</div>
+            <div class="w-full h-2 bg-indigo-200/60 rounded-full overflow-hidden">
+              <div id="ind-intensity-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-1.5">
+              คะแนนรวมกลุ่ม: <span id="ind-raw-score" class="font-semibold">0.00</span> คะแนน
+            </div>
+          </div>
+
+          <!-- Business / Innovation / Regulatory Cluster -->
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs sm:text-sm font-bold text-amber-900">3. สายธุรกิจ นวัตกรรม และ อย. (M + E + A)</span>
+              <span id="mea-intensity-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-white">0%</span>
+            </div>
+            <div class="text-[11px] text-amber-800/80 mb-2">ผู้แทนยา/การตลาด + ผู้ประกอบการ + คุ้มครองผู้บริโภคและ Health Tech</div>
+            <div class="w-full h-2 bg-amber-200/60 rounded-full overflow-hidden">
+              <div id="mea-intensity-bar" class="h-full bg-amber-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-1.5">
+              คะแนนรวมกลุ่ม: <span id="mea-raw-score" class="font-semibold">0.00</span> คะแนน
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Cluster Explanation -->
+        <div id="cluster-explanation-box" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- Cluster explanation injected here -->
+        </div>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- EVENT FEEDBACK & SURVEY INVITATION CARD  -->
+      <!-- ======================================== -->
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/85 to-rose-50/75 border-2 border-amber-200/90 shadow-lg shadow-amber-900/5 p-5 sm:p-6 relative overflow-hidden">
+        <!-- Decorative Sparkle Blob -->
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-300/20 blur-xl pointer-events-none"></div>
+
+        <div class="flex items-start gap-3.5 relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100/90 px-2.5 py-0.5 rounded-full mb-1.5">
+              Feedback &amp; Souvenir
+            </span>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+              เล่นจบแล้ว อย่าลืมแวะทำแบบประเมินกิจกรรมนะ!
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1.5">
+              อย่าลืมแวะประเมินความสนุกและแสดงหลักฐานหน้านี้เพื่อรับของที่ระลึกหน้าบูธนะ! ความคิดเห็นของน้องๆ มีค่ามากๆ เพื่อนำไปพัฒนา Open House ปีต่อไป
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://forms.gle/xXGY7KLtgrUWYhYf8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-orange-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 relative z-10"
+        >
+          <span>ทำแบบประเมินกิจกรรม (Google Forms)</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- ======================================== -->
+      <!-- ACTION BUTTONS                           -->
+      <!-- ======================================== -->
+      <div class="space-y-3 pb-4">
+        <button
+          id="copy-result-btn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-teal-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>คัดลอกข้อความผลลัพธ์</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="openTracksModal()"
+            class="py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <span>ดูข้อมูลทั้ง 8 สายงาน</span>
+          </button>
+
+          <button
+            id="restart-quiz-btn"
+            type="button"
+            class="py-3 px-4 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 hover:border-rose-200 font-medium text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>ทำแบบทดสอบอีกครั้ง</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-4 px-4 text-xs text-slate-400">
+    Faculty of Pharmacy Open House • Interactive Career Assessment
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ALL 8 PHARMACY TRACKS INFO          -->
+  <!-- ========================================== -->
+  <div id="tracks-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden animate-pop">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800">รู้จัก 8 สายงานเภสัชกร</h3>
+          <p class="text-xs text-slate-500">บทบาทหน้าที่ จุดเด่น และทักษะแนะนำของแต่ละสาขา</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeTracksModal()"
+          class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer"
+          aria-label="ปิดหน้าต่าง"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div id="tracks-modal-list" class="p-5 overflow-y-auto space-y-3.5">
+        <!-- 8 tracks cards injected by JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/70">
+        <button
+          type="button"
+          onclick="closeTracksModal()"
+          class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition cursor-pointer"
+        >
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOAST NOTIFICATION                         -->
+  <!-- ========================================== -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-white/10">
+      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toast-message">คัดลอกข้อความผลลัพธ์เรียบร้อยแล้ว!</span>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION LOGIC (JAVASCRIPT)             -->
+  <!-- ========================================== -->
+  <script>
+    /**
+     * Google Apps Script Web App Endpoint สำหรับบันทึกสถิติลง Google Sheets
+     */
+    const GOOGLE_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxzLEWhbMmtqGgVTjjkX-Z7idSEFCbgp7HxMzMdaaPDYbaiiBq-VEEBZDB9O4ikJV3V/exec';
+
+    /**
+     * ค่าคงที่สำหรับระบบ Weighted Decimal System (วิธีที่ 1)
+     * - สายหลักของตัวเลือกได้ +1.00 คะแนน
+     * - สายรองของตัวเลือกได้ +0.68 คะแนน
+     * - คูณด้วยตัวคูณความสำคัญเฉพาะข้อ (1.01 - 1.22)
+     */
+    const PRIMARY_OPTION_WEIGHT = 1.00;
+    const SECONDARY_OPTION_WEIGHT = 0.68;
+
+    /**
+     * 1. ข้อมูลทั้ง 8 สายงานเภสัชกร (ไม่มีสีสติกเกอร์ประจำฐาน)
+     */
+    const CAREER_TRACKS = {
+      H: {
+        code: 'H',
+        title: 'เภสัชกรโรงพยาบาล',
+        enTitle: 'Hospital / Clinical Pharmacist',
+        alias: '“ผู้พิทักษ์ข้างเตียงคนไข้”',
+        accentHex: '#0ea5e9',
+        barColor: 'bg-sky-500',
+        bannerGradient: 'from-sky-500 to-blue-600',
+        cluster: 'สายบริบาลเภสัชกรรม (Pharmaceutical Care)',
+        strengths: 'วิเคราะห์เคสซับซ้อน ทำงานร่วมกับทีมแพทย์-พยาบาล วางแผนการใช้ยาเฉพาะราย เพื่อความปลอดภัยสูงสุดของผู้ป่วยในโรงพยาบาล',
+        skills: 'ชีววิทยา, เภสัชวิทยา, การวิเคราะห์เหตุผล, การทำงานเป็นทีมสหวิชาชีพ',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`
+      },
+      C: {
+        code: 'C',
+        title: 'เภสัชกรร้านขายยา',
+        enTitle: 'Community Pharmacist',
+        alias: '“ที่ปรึกษาสุขภาพใกล้บ้าน”',
+        accentHex: '#10b981',
+        barColor: 'bg-emerald-500',
+        bannerGradient: 'from-emerald-500 to-teal-600',
+        cluster: 'สายบริบาลเภสัชกรรม (Pharmaceutical Care)',
+        strengths: 'ซักประวัติเก่ง สื่อสารเข้าใจง่าย ใจเย็น คัดกรองอาการเบื้องต้นและดูแลสุขภาพองค์รวมของคนในชุมชนอย่างใกล้ชิด',
+        skills: 'การสื่อสารและการรับฟัง, จิตวิทยาผู้ป่วย, การคัดกรองอาการเบื้องต้น',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+      },
+      P: {
+        code: 'P',
+        title: 'เภสัชกรฝ่ายผลิต / คุมโรงงาน',
+        enTitle: 'Production & Manufacturing Pharmacist',
+        alias: '“วิศวกรแห่งโลกยา”',
+        accentHex: '#f97316',
+        barColor: 'bg-orange-500',
+        bannerGradient: 'from-orange-500 to-amber-600',
+        cluster: 'สายอุตสาหการเภสัชกรรม (Industrial Pharmacy)',
+        strengths: 'คุมกระบวนการผลิตขนาดใหญ่ วางแผนสายพานการผลิต บริหารคนและเครื่องจักรให้ผลิตยาได้ตามเป้าหมายอย่างมีประสิทธิภาพ',
+        skills: 'การบริหารจัดการระบบ, เทคโนโลยีเภสัชกรรม, ภาวะผู้นำและแก้ปัญหาเฉพาะหน้า',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`
+      },
+      Q: {
+        code: 'Q',
+        title: 'เภสัชกรประกันและควบคุมคุณภาพ',
+        enTitle: 'QA / QC Pharmacist',
+        alias: '“นักสืบความเป๊ะระดับไมโคร”',
+        accentHex: '#f59e0b',
+        barColor: 'bg-amber-500',
+        bannerGradient: 'from-amber-500 to-yellow-600',
+        cluster: 'สายอุตสาหการเภสัชกรรม (Industrial Pharmacy)',
+        strengths: 'ตรวจสอบคุณภาพวัตถุดิบและยาสำเร็จรูป รักความถูกต้อง แม่นยำ ช่างสังเกต และรักษามาตรฐานการผลิตระดับสากล (GMP)',
+        skills: 'เคมีวิเคราะห์, ความละเอียดรอบคอบ, การตรวจสอบมาตรฐานสากล (GMP/ISO)',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+      },
+      M: {
+        code: 'M',
+        title: 'ผู้แทนยาและการตลาด',
+        enTitle: 'Medical Representative & Marketing',
+        alias: '“นักสื่อสารและนักกลยุทธ์”',
+        accentHex: '#ec4899',
+        barColor: 'bg-pink-500',
+        bannerGradient: 'from-pink-500 to-rose-500',
+        cluster: 'สายธุรกิจ นวัตกรรม และ อย. (Pharma Business)',
+        strengths: 'อัปเดตข้อมูลวิชาการยาใหม่ๆ ให้แพทย์ เข้าสังคมเก่ง มนุษยสัมพันธ์ดี ปิดการขายและวางแผนกลยุทธ์การตลาดได้อย่างเฉียบคม',
+        skills: 'การนำเสนอและโน้มน้าวใจ, การตลาดเชิงกลยุทธ์, มนุษยสัมพันธ์และการเจรจา',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>`
+      },
+      R: {
+        code: 'R',
+        title: 'เภสัชกรวิจัยและพัฒนา',
+        enTitle: 'R&D / Clinical Research Pharmacist',
+        alias: '“นักประดิษฐ์สูตรยาแห่งอนาคต”',
+        accentHex: '#8b5cf6',
+        barColor: 'bg-violet-500',
+        bannerGradient: 'from-violet-600 to-purple-700',
+        cluster: 'สายอุตสาหการเภสัชกรรม (Industrial & R&D)',
+        strengths: 'คิดค้นตำรับยาใหม่ พัฒนาสารสกัดหรือนวัตกรรมนำส่งยา ทำวิจัยทางคลินิก ชอบการทดลอง ตั้งสมมติฐาน และค้นหาคำตอบเชิงลึก',
+        skills: 'เคมีและปฏิบัติการทดลอง, การตั้งสมมติฐานวิจัย, ความคิดสร้างสรรค์เชิงวิทยาศาสตร์',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`
+      },
+      E: {
+        code: 'E',
+        title: 'ผู้ประกอบการสายสุขภาพ',
+        enTitle: 'Pharma Entrepreneur',
+        alias: '“เจ้าของแบรนด์และนวัตกรธุรกิจ”',
+        accentHex: '#f43f5e',
+        barColor: 'bg-rose-500',
+        bannerGradient: 'from-rose-500 to-red-600',
+        cluster: 'สายธุรกิจ นวัตกรรม และ อย. (Entrepreneurship)',
+        strengths: 'มองเห็นโอกาสทางตลาด กล้าคิดกล้าลงมือทำ สร้างแบรนด์ยา เครื่องสำอาง อาหารเสริม หรือธุรกิจร้านยาและนวัตกรรมสุขภาพของตัวเอง',
+        skills: 'การบริหารธุรกิจและการเงิน, การสร้างแบรนด์, ความคิดริเริ่มสร้างสรรค์',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`
+      },
+      A: {
+        code: 'A',
+        title: 'เภสัชกรคุ้มครองผู้บริโภค (อย.) และ Health Tech',
+        enTitle: 'Regulatory Affairs & Health Tech Pharmacist',
+        alias: '“ผู้คุมกฎและนักพัฒนาเทคโนโลยีสุขภาพ”',
+        accentHex: '#4f46e5',
+        barColor: 'bg-indigo-600',
+        bannerGradient: 'from-indigo-600 to-blue-800',
+        cluster: 'สายธุรกิจ นวัตกรรม และ อย. (Regulatory & Tech)',
+        strengths: 'เชี่ยวชาญงานกฎหมาย ขึ้นทะเบียนยา คุ้มครองสังคมจากผลิตภัณฑ์อันตราย หรือนำข้อมูลและเทคโนโลยีดิจิทัลมาพัฒนาระบบสุขภาพ',
+        skills: 'กฎหมายเภสัชกรรม, การวิเคราะห์ข้อมูลและเทคโนโลยีดิจิทัล, ความแม่นยำด้านเอกสาร',
+        iconSvg: `<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+      }
+    };
+
+    /**
+     * 2. ชุดคำถามครบทั้ง 15 ข้อ พร้อมตัวคูณความสำคัญเฉพาะข้อ (weight: 1.01 - 1.22)
+     *    และลำดับ [สายหลัก (+1.00), สายรอง (+0.68)] ในแต่ละตัวเลือก
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        weight: 1.01,
+        text: 'เวลาทำงานกลุ่มใหญ่ๆ ในห้องเรียน คุณมักจะรับบทบาทไหน?',
+        options: [
+          { label: 'ก', text: 'คนวางแผนภาพรวม แบ่งหน้าที่ให้เพื่อน และคอยตามงานให้เสร็จทันเวลา', scores: ['P', 'E'] },
+          { label: 'ข', text: 'คนเช็กความถูกต้อง ตรวจคำผิด ดูรายละเอียดเล็กๆ น้อยๆ ก่อนส่งครู', scores: ['Q', 'A'] },
+          { label: 'ค', text: 'คนคิดไอเดียแปลกใหม่ หาข้อมูลลึกๆ มาทำให้โปรเจกต์ไม่เหมือนใคร', scores: ['R', 'H'] },
+          { label: 'ง', text: 'คนพรีเซนต์หน้าชั้น หรือคอยประสานงานพูดคุยกับเพื่อนและครู', scores: ['M', 'C'] }
+        ]
+      },
+      {
+        id: 2,
+        weight: 1.03,
+        text: 'ถ้าต้องเปิดบูธขายของในงานโรงเรียน คุณจะเลือกทำหน้าที่อะไร?',
+        options: [
+          { label: 'ก', text: 'คิดสูตรเมนูใหม่ๆ หรือออกแบบสินค้าให้แตกต่างจากบูธอื่น', scores: ['R', 'E'] },
+          { label: 'ข', text: 'ยืนหน้าร้าน เรียกลูกค้า แนะนำสินค้าและปิดการขาย', scores: ['M', 'C'] },
+          { label: 'ค', text: 'คุมสต็อกวัตถุดิบ จัดระบบคิวหลังร้านให้ทำของส่งได้ไวที่สุด', scores: ['P', 'H'] },
+          { label: 'ง', text: 'คุมมาตรฐานความสะอาด รสชาติต้องเป๊ะทุกแก้ว และเช็กบัญชีไม่ให้พลาด', scores: ['Q', 'A'] }
+        ]
+      },
+      {
+        id: 3,
+        weight: 1.07,
+        text: 'เวลาเพื่อนสนิททักมาปรึกษาปัญหาชีวิต คุณมักจะรับมืออย่างไร?',
+        options: [
+          { label: 'ก', text: 'รับฟังอย่างตั้งใจ ปลอบใจให้รู้สึกดีขึ้น และค่อยๆ ชวนคุยหาทางออก', scores: ['C', 'M'] },
+          { label: 'ข', text: 'วิเคราะห์สาเหตุของปัญหาเป็นข้อๆ แล้วเสนอวิธีแก้ที่ตรงจุดที่สุด', scores: ['H', 'R'] },
+          { label: 'ค', text: 'เตือนสติด้วยเหตุผลและหลักการ เพื่อไม่ให้เพื่อนตัดสินใจพลาดหรือเสี่ยงเกินไป', scores: ['A', 'Q'] },
+          { label: 'ง', text: 'ชวนเพื่อนลงมือทำอะไรใหม่ๆ หรือวางแผนก้าวต่อไปให้เป็นรูปธรรม', scores: ['E', 'P'] }
+        ]
+      },
+      {
+        id: 4,
+        weight: 1.10,
+        text: 'วิชาหรือกิจกรรมสไตล์ไหนในโรงเรียนที่ทำให้คุณรู้สึกสนุกและอินที่สุด?',
+        options: [
+          { label: 'ก', text: 'การทำแล็บวิทยาศาสตร์ ทดลองหาคำตอบจากสมมติฐาน', scores: ['R', 'Q'] },
+          { label: 'ข', text: 'ชีววิทยาเรื่องร่างกายมนุษย์ โรคภัย และการรักษา', scores: ['H', 'C'] },
+          { label: 'ค', text: 'กิจกรรมสภานักเรียน ชมรม หรือการจัดอีเวนต์ที่ต้องบริหารคนและระบบ', scores: ['P', 'A'] },
+          { label: 'ง', text: 'วิชาเศรษฐศาสตร์ การตลาด การทำธุรกิจ หรือการพูดในที่สาธารณะ', scores: ['E', 'M'] }
+        ]
+      },
+      {
+        id: 5,
+        weight: 1.05,
+        text: 'สมมติว่าคุณกำลังประกอบเฟอร์นิเจอร์ DIY ชิ้นใหญ่ คุณจะทำแบบไหน?',
+        options: [
+          { label: 'ก', text: 'อ่านคู่มือทุกบรรทัด เช็กน็อตทุกตัวให้ครบก่อนเริ่มลงมือทำ', scores: ['Q', 'P'] },
+          { label: 'ข', text: 'ดูภาพรวมแล้วลองประกอบเลย ถ้าติดตรงไหนค่อยหาวิธีดัดแปลงแก้ไข', scores: ['E', 'R'] },
+          { label: 'ค', text: 'แบ่งงานกับเพื่อนหรือคนในบ้าน แล้วช่วยกันทำคนละส่วนให้เสร็จไวๆ', scores: ['H', 'M'] },
+          { label: 'ง', text: 'เช็กเรื่องความปลอดภัยและมาตรฐานความแข็งแรงก่อนเอาไปใช้งานจริง', scores: ['A', 'C'] }
+        ]
+      },
+      {
+        id: 6,
+        weight: 1.22,
+        text: 'สภาพแวดล้อมการทำงานแบบไหนที่คุณคิดว่าเหมาะกับตัวเองมากที่สุด?',
+        options: [
+          { label: 'ก', text: 'ได้เจอผู้คนหลากหลาย พูดคุย แลกเปลี่ยน และช่วยเหลือคนแบบตัวต่อตัว', scores: ['C', 'H'] },
+          { label: 'ข', text: 'ได้ออกไปข้างนอก ไม่นั่งอุดอู้อยู่กับที่ ชอบความคล่องตัวและเป้าหมายที่ท้าทาย', scores: ['M', 'E'] },
+          { label: 'ค', text: 'อยู่ในห้องปฏิบัติการหรือพื้นที่ที่เงียบสงบ มีสมาธิจดจ่อกับงานตรงหน้า', scores: ['R', 'Q'] },
+          { label: 'ง', text: 'อยู่ในระบบที่มีโครงสร้างชัดเจน ทำงานเป็นทีมใหญ่ หรือใช้เทคโนโลยีจัดการข้อมูล', scores: ['P', 'A'] }
+        ]
+      },
+      {
+        id: 7,
+        weight: 1.11,
+        text: 'เมื่อเจอข่าวปลอม (Fake News) เรื่องอาหารเสริมหรือยาลดความอ้วนแชร์ว่อนโซเชียล คุณจะรู้สึกอย่างไร?',
+        options: [
+          { label: 'ก', text: 'อยากค้นคว้างานวิจัยมาหักล้างให้เห็นกันชัดๆ ว่าสารตัวนั้นออกฤทธิ์ยังไง', scores: ['R', 'H'] },
+          { label: 'ข', text: 'อยากอธิบายให้คนรอบตัวเข้าใจง่ายๆ ด้วยภาษาที่เป็นกันเองว่าทำไมไม่ควรกิน', scores: ['C', 'M'] },
+          { label: 'ค', text: 'รู้สึกว่าต้องมีการตรวจสอบมาตรฐานการผลิตและจับกุมผู้กระทำผิดอย่างจริงจัง', scores: ['A', 'Q'] },
+          { label: 'ง', text: 'มองเห็นช่องว่างตลาดว่า ถ้าเราทำสินค้าที่ปลอดภัยและมีคุณภาพจริง น่าจะขายดีแน่', scores: ['E', 'P'] }
+        ]
+      },
+      {
+        id: 8,
+        weight: 1.09,
+        text: 'ข้อเสียหรือนิสัยส่วนตัวข้อไหนที่ใกล้เคียงกับตัวคุณมากที่สุด?',
+        options: [
+          { label: 'ก', text: 'เป็นคนเป๊ะเกินไป (Perfectionist) เห็นอะไรผิดเพี้ยนนิดเดียวจะหงุดหงิด', scores: ['Q', 'P'] },
+          { label: 'ข', text: 'ขี้สงสัย ชอบตั้งคำถามกับทุกอย่าง จนบางทีคิดลึกหรือจมอยู่กับเรื่องเดิมนาน', scores: ['R', 'A'] },
+          { label: 'ค', text: 'ใจอ่อน ขี้สงสาร ชอบเก็บเรื่องของคนอื่นมาคิดและอยากช่วยให้เขาดีขึ้น', scores: ['C', 'H'] },
+          { label: 'ง', text: 'เบื่อง่าย ไม่ชอบทำอะไรซ้ำๆ เดิมๆ ชอบหาความท้าทายและโอกาสใหม่เสมอ', scores: ['E', 'M'] }
+        ]
+      },
+      {
+        id: 9,
+        weight: 1.12,
+        text: 'ถ้ามีงบให้คุณสร้างแอปพลิเคชันหรือนวัตกรรมด้านสุขภาพ คุณจะทำอะไร?',
+        options: [
+          { label: 'ก', text: 'แอปฯ วิเคราะห์อาการเบื้องต้นและแนะนำการเลือกใช้ยาสามัญประจำบ้าน', scores: ['C', 'A'] },
+          { label: 'ข', text: 'ระบบ AI ช่วยแพทย์และเภสัชกรเช็กปฏิกิริยายาตีกัน (Drug Interaction) ในคนไข้', scores: ['H', 'Q'] },
+          { label: 'ค', text: 'นวัตกรรมแผ่นแปะหรือแคปซูลรูปแบบใหม่ที่ออกฤทธิ์ตรงจุดและดูดซึมดีขึ้น', scores: ['R', 'P'] },
+          { label: 'ง', text: 'แพลตฟอร์มสั่งซื้อวิตามินเฉพาะบุคคล (Personalized Supplement) พร้อมระบบสมาชิก', scores: ['E', 'M'] }
+        ]
+      },
+      {
+        id: 10,
+        weight: 1.20,
+        text: 'อะไรคือความภาคภูมิใจสูงสุดที่คุณอยากเห็นในอนาคตวัยทำงาน?',
+        options: [
+          { label: 'ก', text: 'ได้เห็นคนไข้หายป่วยหรือมีคุณภาพชีวิตที่ดีขึ้นจากการดูแลของเราโดยตรง', scores: ['H', 'C'] },
+          { label: 'ข', text: 'ได้เห็นผลิตภัณฑ์ยาหรือแบรนด์สุขภาพที่เราสร้าง/ผลิต วางขายไปทั่วประเทศ', scores: ['P', 'E'] },
+          { label: 'ค', text: 'ได้ค้นพบองค์ความรู้ใหม่ หรือสร้างผลงานวิจัยที่พลิกวงการสาธารณสุข', scores: ['R', 'A'] },
+          { label: 'ง', text: 'ได้เป็นคนที่น่าเชื่อถือ มีคอนเนกชันกว้างขวาง และรักษามาตรฐานระดับสากล', scores: ['M', 'Q'] }
+        ]
+      },
+      {
+        id: 11,
+        weight: 1.13,
+        text: 'สมมติคุณเป็นหัวหน้าฝ่ายจัดงานคอนเสิร์ตโรงเรียน แล้วพบว่า "ระบบเสียงหน้าเวทีมีปัญหา" ก่อนงานเริ่ม 15 นาที คุณจะพุ่งไปจัดการจุดไหนก่อน?',
+        options: [
+          { label: 'ก', text: 'รีบไปคุยกับศิลปินและคนดูหน้าเวทีเพื่ออธิบายสถานการณ์ ลดความตึงเครียด และแก้ปัญหาเฉพาะหน้าให้คนหน้างานสบายใจที่สุด', scores: ['C', 'M'] },
+          { label: 'ข', text: 'รีบเช็กสายสัญญาณทีละจุดตามผังระบบ เพื่อหาต้นตอความผิดพลาดที่แท้จริงและทดสอบจนมั่นใจว่าเสียงจะไม่ดับซ้ำอีก', scores: ['Q', 'H'] },
+          { label: 'ค', text: 'ปรับแผนการทำงานหลังเวที สั่งทีมงานสลับคิวการแสดงและจัดสรรทรัพยากรใหม่ให้โชว์ดำเนินต่อไปได้ราบรื่นที่สุด', scores: ['P', 'E'] },
+          { label: 'ง', text: 'งัดอุปกรณ์สำรองหรือดัดแปลงวิธีเชื่อมต่อแบบใหม่ที่คิดไว้เผื่อกรณีฉุกเฉิน เพื่อให้ได้คุณภาพเสียงที่ดีกว่าเดิม', scores: ['R', 'A'] }
+        ]
+      },
+      {
+        id: 12,
+        weight: 1.16,
+        text: 'ถ้าคุณได้เป็นอาสาสมัครในโครงการช่วยเหลือผู้ประสบภัยน้ำท่วม คุณอยากอยู่ทีมไหนมากที่สุด?',
+        options: [
+          { label: 'ก', text: 'ทีมหน่วยแพทย์เคลื่อนที่ คอยซักอาการ แจกยา และให้คำแนะนำวิธีดูแลตัวเองกับชาวบ้านแบบตัวต่อตัว', scores: ['H', 'C'] },
+          { label: 'ข', text: 'ทีมแพ็กถุงยังชีพ วางสายพานลำเลียงและจัดระบบขนส่งให้ผลิตและส่งของออกได้วันละหลายพันชุด', scores: ['P', 'Q'] },
+          { label: 'ค', text: 'ทีมสำรวจข้อมูลและพัฒนาแอปฯ แจ้งเตือนจุดเสี่ยง พร้อมตรวจสอบมาตรฐานความปลอดภัยของน้ำดื่มและอาหาร', scores: ['A', 'R'] },
+          { label: 'ง', text: 'ทีมระดมทุนและประชาสัมพันธ์ สื่อสารเรื่องราวออกไปให้คนภายนอกเห็นภาพและอยากร่วมสนับสนุน', scores: ['M', 'E'] }
+        ]
+      },
+      {
+        id: 13,
+        weight: 1.14,
+        text: 'เวลาต้องทำโครงงานวิทยาศาสตร์ส่งประกวด ขั้นตอนไหนที่ทำให้คุณรู้สึก "อินและสนุก" จนลืมเวลา?',
+        options: [
+          { label: 'ก', text: 'ตอนลงพื้นที่เก็บข้อมูล สัมภาษณ์กลุ่มตัวอย่าง และวิเคราะห์พฤติกรรมเพื่อหาทางแก้ปัญหาให้คนกลุ่มนั้นจริงๆ', scores: ['C', 'H'] },
+          { label: 'ข', text: 'ตอนตั้งสูตรผสมสาร ทดลองซ้ำแล้วซ้ำเล่าในห้องแล็บเพื่อหาอัตราส่วนที่ออกฤทธิ์ดีที่สุดและแม่นยำที่สุด', scores: ['R', 'Q'] },
+          { label: 'ค', text: 'ตอนออกแบบบรรจุภัณฑ์ คิดโมเดลธุรกิจ และวางแผนว่าถ้าผลิตขายจริงจะทำยังไงให้ต้นทุนคุ้มค่าที่สุด', scores: ['E', 'P'] },
+          { label: 'ง', text: 'ตอนทำสไลด์พรีเซนต์ ฝึกซ้อมการตอบคำถามกรรมการ และนำเสนอจุดเด่นของงานให้คนฟังคล้อยตาม', scores: ['M', 'A'] }
+        ]
+      },
+      {
+        id: 14,
+        weight: 1.15,
+        text: 'ในการทำขนมเบเกอรีสูตรพิเศษ คุณให้ความสำคัญกับเรื่องอะไรมากที่สุด?',
+        options: [
+          { label: 'ก', text: 'ขนมทุกชิ้นต้องมีน้ำหนัก สี และรสชาติเหมือนกันเป๊ะ 100% ตามมาตรฐานที่ตั้งไว้ ไม่ว่าทำกี่ร้อยชิ้นก็ตาม', scores: ['Q', 'P'] },
+          { label: 'ข', text: 'ปรับลดความหวานหรือเปลี่ยนส่วนผสมให้เหมาะกับคนกินแต่ละคน เช่น คนแพ้นมวัว หรือคนที่กำลังคุมน้ำตาล', scores: ['H', 'C'] },
+          { label: 'ค', text: 'ทดลองใช้วัตถุดิบทางเลือกใหม่ๆ เพื่อสร้างเนื้อสัมผัสและรสชาติที่ไม่เคยมีใครทำมาก่อน', scores: ['R', 'E'] },
+          { label: 'ง', text: 'ระบุฉลากข้อมูลโภชนาการและส่วนผสมให้ครบถ้วนโปร่งใส เพื่อให้ผู้บริโภคเลือกซื้อได้อย่างปลอดภัย', scores: ['A', 'M'] }
+        ]
+      },
+      {
+        id: 15,
+        weight: 1.18,
+        text: 'หากคุณได้รับมอบหมายให้แก้ปัญหา "คนไทยกินยาไม่ครบตามที่หมอสั่ง" คุณจะเลือกแก้ด้วยวิธีไหน?',
+        options: [
+          { label: 'ก', text: 'พูดคุยให้คำปรึกษาเชิงลึก ค้นหาสาเหตุส่วนตัวของคนไข้แต่ละคน (เช่น ลืมกิน แพ้ยา หรือเข้าใจผิด) แล้วออกแบบตารางกินยาเฉพาะบุคคล', scores: ['H', 'C'] },
+          { label: 'ข', text: 'คิดค้นนวัตกรรมเม็ดยาแบบออกฤทธิ์เนิ่น (Sustained Release) ที่กินแค่วันละ 1 เม็ดแทนการกินวันละ 3 เวลา', scores: ['R', 'P'] },
+          { label: 'ค', text: 'พัฒนาระบบแจ้งเตือนอัจฉริยะและฐานข้อมูลติดตามการกินยาที่เชื่อมโยงกับมาตรฐานความปลอดภัยของผู้ป่วย', scores: ['A', 'Q'] },
+          { label: 'ง', text: 'ทำแคมเปญสื่อสารสร้างความเข้าใจในวงกว้าง และร่วมมือกับคลินิกหรือร้านยาในการกระจายสื่อให้เข้าถึงคนทุกกลุ่ม', scores: ['M', 'E'] }
+        ]
+      }
+    ];
+
+    /**
+     * คำนวณคะแนนสูงสุดทางทฤษฎีของแต่ละสาย (Max Theoretical Score)
+     * เพื่อนำไปคำนวณ % ความเข้มข้น (Normalized Cluster Intensity) อย่างแม่นยำ
+     */
+    const MAX_THEORETICAL_SCORES = (() => {
+      const maxMap = { H: 0, C: 0, P: 0, Q: 0, M: 0, R: 0, E: 0, A: 0 };
+      QUESTIONS.forEach((q) => {
+        const bestInQuestion = { H: 0, C: 0, P: 0, Q: 0, M: 0, R: 0, E: 0, A: 0 };
+        q.options.forEach((opt) => {
+          const [primaryCode, secondaryCode] = opt.scores;
+          bestInQuestion[primaryCode] = Math.max(bestInQuestion[primaryCode], PRIMARY_OPTION_WEIGHT * q.weight);
+          bestInQuestion[secondaryCode] = Math.max(bestInQuestion[secondaryCode], SECONDARY_OPTION_WEIGHT * q.weight);
+        });
+        Object.keys(maxMap).forEach((code) => {
+          maxMap[code] += bestInQuestion[code];
+        });
+      });
+      return maxMap;
+    })();
+
+    /**
+     * 3. สถานะของแอปพลิเคชัน (Application State)
+     */
+    const state = {
+      nickname: '',
+      currentQuestionIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null), // เก็บ index ของตัวเลือกที่ตอบ (0..3)
+      isTransitioning: false,
+      lastResultSummary: null
+    };
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const nicknameInput = document.getElementById('nickname-input');
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+    const prevQuestionBtn = document.getElementById('prev-question-btn');
+    const prevBtnLabel = document.getElementById('prev-btn-label');
+    const currentQNumEl = document.getElementById('current-q-num');
+    const qBadgeNumEl = document.getElementById('q-badge-num');
+    const progressBarEl = document.getElementById('quiz-progress-bar');
+    const questionContainer = document.getElementById('question-container');
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const submitQuizWrapper = document.getElementById('submit-quiz-wrapper');
+    const submitQuizBtn = document.getElementById('submit-quiz-btn');
+    const copyResultBtn = document.getElementById('copy-result-btn');
+    const restartQuizBtn = document.getElementById('restart-quiz-btn');
+    const tracksModal = document.getElementById('tracks-modal');
+    const tracksModalList = document.getElementById('tracks-modal-list');
+
+    /**
+     * 4. เริ่มต้นการทำงานและผูก Event Listeners
+     */
+    function initApp() {
+      renderTracksModalContent();
+
+      startQuizBtn.addEventListener('click', () => {
+        state.nickname = nicknameInput.value.trim();
+        state.currentQuestionIndex = 0;
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        state.isTransitioning = false;
+
+        switchScreen(quizScreen);
+        renderQuestion(0);
+      });
+
+      nicknameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          startQuizBtn.click();
+        }
+      });
+
+      prevQuestionBtn.addEventListener('click', () => {
+        if (state.isTransitioning) return;
+        if (state.currentQuestionIndex > 0) {
+          state.currentQuestionIndex--;
+          renderQuestion(state.currentQuestionIndex);
+        } else {
+          switchScreen(welcomeScreen);
+        }
+      });
+
+      submitQuizBtn.addEventListener('click', () => {
+        if (state.answers[QUESTIONS.length - 1] === null) {
+          showToast('กรุณาเลือกคำตอบในข้อนี้ก่อนดูผลลัพธ์นะครับ');
+          return;
+        }
+        calculateAndShowResults();
+      });
+
+      copyResultBtn.addEventListener('click', copyResultToClipboard);
+
+      restartQuizBtn.addEventListener('click', () => {
+        state.currentQuestionIndex = 0;
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        state.isTransitioning = false;
+        switchScreen(welcomeScreen);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      tracksModal.addEventListener('click', (e) => {
+        if (e.target === tracksModal) {
+          closeTracksModal();
+        }
+      });
+    }
+
+    /**
+     * สลับหน้าจอแสดงผล (Welcome / Quiz / Result)
+     */
+    function switchScreen(targetScreen) {
+      [welcomeScreen, quizScreen, resultScreen].forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      targetScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * แสดงคำถามและตัวเลือกในข้อปัจจุบัน
+     */
+    function renderQuestion(index) {
+      const q = QUESTIONS[index];
+      const total = QUESTIONS.length;
+      const selectedOptionIdx = state.answers[index];
+      const isLastQuestion = index === total - 1;
+
+      currentQNumEl.textContent = index + 1;
+      qBadgeNumEl.textContent = index + 1;
+      prevBtnLabel.textContent = index === 0 ? 'หน้าแรก' : 'ย้อนกลับ';
+
+      const pct = ((index + 1) / total) * 100;
+      progressBarEl.style.width = `${pct}%`;
+
+      if (isLastQuestion && selectedOptionIdx !== null) {
+        submitQuizWrapper.classList.remove('hidden');
+      } else {
+        submitQuizWrapper.classList.add('hidden');
+      }
+
+      questionContainer.classList.remove('animate-pop');
+      void questionContainer.offsetWidth;
+      questionContainer.classList.add('animate-pop');
+
+      questionTextEl.textContent = q.text;
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, optIdx) => {
+        const isSelected = selectedOptionIdx === optIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? 'border-teal-500 bg-teal-50/90 shadow-md shadow-teal-500/10'
+            : 'border-slate-200/80 bg-white/95 hover:border-teal-300 hover:bg-teal-50/30'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${
+            isSelected
+              ? 'bg-teal-600 text-white'
+              : 'bg-slate-100 text-slate-700'
+          }">
+            ${opt.label}
+          </span>
+          <span class="text-sm sm:text-base text-slate-700 leading-relaxed pt-0.5 flex-grow">
+            ${opt.text}
+          </span>
+          <span class="shrink-0 pt-1 ${isSelected ? 'text-teal-600' : 'text-transparent'}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(optIdx));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    /**
+     * จัดการเมื่อผู้ใช้กดเลือกตัวเลือก
+     */
+    function handleSelectOption(optIdx) {
+      if (state.isTransitioning) return;
+
+      const isLastQuestion = state.currentQuestionIndex === QUESTIONS.length - 1;
+      state.answers[state.currentQuestionIndex] = optIdx;
+
+      const allBtns = optionsContainer.querySelectorAll('button');
+      allBtns.forEach((b, idx) => {
+        const badge = b.querySelector('span:first-child');
+        const check = b.querySelector('span:last-child');
+        if (idx === optIdx) {
+          b.className = 'option-card w-full text-left p-4 rounded-2xl border-2 border-teal-500 bg-teal-50/90 shadow-md shadow-teal-500/15 flex items-start gap-3.5 cursor-pointer';
+          badge.className = 'w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 bg-teal-600 text-white';
+          check.className = 'shrink-0 pt-1 text-teal-600';
+        } else {
+          b.className = 'option-card w-full text-left p-4 rounded-2xl border-2 border-slate-200/70 bg-white/70 opacity-60 flex items-start gap-3.5 cursor-pointer';
+          badge.className = 'w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 bg-slate-100 text-slate-500';
+          check.className = 'shrink-0 pt-1 text-transparent';
+        }
+      });
+
+      if (isLastQuestion) {
+        submitQuizWrapper.classList.remove('hidden');
+        submitQuizWrapper.classList.add('animate-pop');
+        return;
+      }
+
+      state.isTransitioning = true;
+      setTimeout(() => {
+        state.isTransitioning = false;
+        state.currentQuestionIndex++;
+        renderQuestion(state.currentQuestionIndex);
+      }, 280);
+    }
+
+    /**
+     * 5. คำนวณคะแนนแบบ Weighted Decimal System (วิธีที่ 1) และส่งผลลัพธ์ไป Google Sheets
+     */
+    function calculateAndShowResults() {
+      const rawWeightedScores = { H: 0, C: 0, P: 0, Q: 0, M: 0, R: 0, E: 0, A: 0 };
+      const coreDecisionScores = { H: 0, C: 0, P: 0, Q: 0, M: 0, R: 0, E: 0, A: 0 };
+      const answerLabels = [];
+
+      state.answers.forEach((optIdx, qIdx) => {
+        const question = QUESTIONS[qIdx];
+        if (optIdx === null) {
+          answerLabels.push('-');
+          return;
+        }
+        const chosenOpt = question.options[optIdx];
+        answerLabels.push(chosenOpt.label);
+
+        const [primaryTrackCode, secondaryTrackCode] = chosenOpt.scores;
+        const primaryPoints = PRIMARY_OPTION_WEIGHT * question.weight;
+        const secondaryPoints = SECONDARY_OPTION_WEIGHT * question.weight;
+
+        rawWeightedScores[primaryTrackCode] += primaryPoints;
+        rawWeightedScores[secondaryTrackCode] += secondaryPoints;
+
+        // เก็บคะแนนเฉพาะข้อที่วัดตัวตนหลัก (ข้อ 6, ข้อ 10, ข้อ 15) ไว้เป็นเกณฑ์สำรองชั้นสุดท้าย
+        if (qIdx === 5 || qIdx === 9 || qIdx === 14) {
+          coreDecisionScores[primaryTrackCode] += primaryPoints;
+          coreDecisionScores[secondaryTrackCode] += secondaryPoints;
+        }
+      });
+
+      // ปัดทศนิยม 2 ตำแหน่งสำหรับแต่ละสาย
+      const roundedScores = {};
+      Object.keys(rawWeightedScores).forEach((code) => {
+        roundedScores[code] = Number(rawWeightedScores[code].toFixed(2));
+      });
+
+      // เรียงลำดับทั้ง 8 สายงานจากคะแนนทศนิยมมากไปน้อย
+      const rankedTracks = Object.keys(CAREER_TRACKS)
+        .map((code) => ({
+          ...CAREER_TRACKS[code],
+          score: roundedScores[code],
+          exactScore: rawWeightedScores[code],
+          coreScore: coreDecisionScores[code],
+          maxPossible: Number(MAX_THEORETICAL_SCORES[code].toFixed(2))
+        }))
+        .sort((a, b) => {
+          if (Math.abs(b.score - a.score) > 0.001) return b.score - a.score;
+          if (Math.abs(b.coreScore - a.coreScore) > 0.001) return b.coreScore - a.coreScore;
+          return 0;
+        });
+
+      const primary = rankedTracks[0];
+      const secondary = rankedTracks[1];
+
+      // คำนวณ Normalized Cluster Analysis สำหรับ 3 กลุ่มหลัก
+      // 1. สายบริบาล (H + C)
+      const careRaw = Number((roundedScores.H + roundedScores.C).toFixed(2));
+      const careMax = MAX_THEORETICAL_SCORES.H + MAX_THEORETICAL_SCORES.C;
+      const careNorm = careRaw / careMax;
+      const careIntensityPct = Math.min(100, Math.round(careNorm * 100));
+
+      // 2. สายอุตสาหการ (P + Q + R)
+      const indRaw = Number((roundedScores.P + roundedScores.Q + roundedScores.R).toFixed(2));
+      const indMax = MAX_THEORETICAL_SCORES.P + MAX_THEORETICAL_SCORES.Q + MAX_THEORETICAL_SCORES.R;
+      const indNorm = indRaw / indMax;
+      const indIntensityPct = Math.min(100, Math.round(indNorm * 100));
+
+      // 3. สายธุรกิจ นวัตกรรม และ อย. (M + E + A)
+      const meaRaw = Number((roundedScores.M + roundedScores.E + roundedScores.A).toFixed(2));
+      const meaMax = MAX_THEORETICAL_SCORES.M + MAX_THEORETICAL_SCORES.E + MAX_THEORETICAL_SCORES.A;
+      const meaNorm = meaRaw / meaMax;
+      const meaIntensityPct = Math.min(100, Math.round(meaNorm * 100));
+
+      // สัดส่วนเปรียบเทียบ 3 กลุ่มหลักรวมกัน = 100% บนแถบ Stacked Bar
+      const totalNorm = careNorm + indNorm + meaNorm;
+      let careSharePct = 34;
+      let indSharePct = 33;
+      let bizSharePct = 33;
+
+      if (totalNorm > 0) {
+        careSharePct = Math.round((careNorm / totalNorm) * 100);
+        indSharePct = Math.round((indNorm / totalNorm) * 100);
+        bizSharePct = Math.max(0, 100 - careSharePct - indSharePct);
+      }
+
+      // ระบุชื่อกลุ่มหลักที่โดดเด่นที่สุด
+      let dominantClusterName = 'สายบริบาลเภสัชกรรม';
+      if (meaNorm > careNorm && meaNorm > indNorm) {
+        dominantClusterName = 'สายธุรกิจ นวัตกรรม และ อย.';
+      } else if (indNorm > careNorm && indNorm >= meaNorm) {
+        dominantClusterName = 'สายอุตสาหการเภสัชกรรม';
+      }
+
+      renderResultUI({
+        primary,
+        secondary,
+        rankedTracks,
+        careRaw,
+        careIntensityPct,
+        careSharePct,
+        indRaw,
+        indIntensityPct,
+        indSharePct,
+        meaRaw,
+        meaIntensityPct,
+        bizSharePct
+      });
+
+      switchScreen(resultScreen);
+
+      // ส่งข้อมูลสถิติแบบทศนิยม 2 ตำแหน่งไปยัง Google Sheets
+      const payload = {
+        nickname: state.nickname || 'ไม่ระบุชื่อ',
+        primary: `${primary.title} (${primary.enTitle})`,
+        secondary: `${secondary.title} (${secondary.enTitle})`,
+        cluster: dominantClusterName,
+        carePct: careIntensityPct,
+        indPct: indIntensityPct,
+        bizPct: meaIntensityPct,
+        scores: {
+          H: roundedScores.H,
+          C: roundedScores.C,
+          P: roundedScores.P,
+          Q: roundedScores.Q,
+          M: roundedScores.M,
+          R: roundedScores.R,
+          E: roundedScores.E,
+          A: roundedScores.A
+        },
+        answers: answerLabels
+      };
+
+      sendResultsToGoogleSheets(payload);
+    }
+
+    /**
+     * ส่งข้อมูลผลลัพธ์ไปยัง Google Apps Script Web App
+     */
+    function sendResultsToGoogleSheets(payload) {
+      const badgeEl = document.getElementById('sheets-sync-badge');
+      const spinnerEl = document.getElementById('sheets-sync-spinner');
+      const textEl = document.getElementById('sheets-sync-text');
+
+      badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-500 transition-all';
+      spinnerEl.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+      textEl.textContent = 'กำลังบันทึกข้อมูลสถิติ...';
+
+      fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/90 border border-emerald-200/80 text-[11px] font-medium text-emerald-700 transition-all';
+          spinnerEl.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          textEl.textContent = 'บันทึกผลสถิติเรียบร้อยแล้ว ✓';
+        })
+        .catch(() => {
+          badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-500 transition-all';
+          spinnerEl.className = 'w-2 h-2 rounded-full bg-slate-400';
+          textEl.textContent = 'ประมวลผลเสร็จสมบูรณ์ (โหมดออฟไลน์)';
+        });
+    }
+
+    /**
+     * แสดงข้อมูลผลลัพธ์ลงในการ์ด IG Story และส่วนวิเคราะห์เชิงลึก
+     */
+    function renderResultUI(data) {
+      const {
+        primary,
+        secondary,
+        rankedTracks,
+        careRaw,
+        careIntensityPct,
+        careSharePct,
+        indRaw,
+        indIntensityPct,
+        indSharePct,
+        meaRaw,
+        meaIntensityPct,
+        bizSharePct
+      } = data;
+
+      // 1. อัปเดต IG Story Card
+      const bannerEl = document.getElementById('result-card-banner');
+      bannerEl.className = `p-6 sm:p-7 text-white relative overflow-hidden bg-gradient-to-br ${primary.bannerGradient}`;
+
+      const nicknameBadge = document.getElementById('result-nickname-badge');
+      nicknameBadge.textContent = state.nickname ? `ของ: ${state.nickname}` : 'Your Pharmacy DNA';
+
+      document.getElementById('result-primary-icon').innerHTML = primary.iconSvg;
+      document.getElementById('result-primary-title').textContent = primary.title;
+      document.getElementById('result-primary-en').textContent = primary.enTitle;
+      document.getElementById('result-primary-alias').textContent = primary.alias;
+      document.getElementById('result-primary-score').textContent = primary.score.toFixed(2);
+
+      // จุดเด่นและทักษะแนะนำ
+      document.getElementById('result-primary-desc').textContent = primary.strengths;
+      document.getElementById('result-primary-skills').textContent = primary.skills;
+
+      // สายรอง (Secondary Match)
+      const secondaryDot = document.getElementById('secondary-dot');
+      secondaryDot.style.backgroundColor = secondary.accentHex;
+      document.getElementById('result-secondary-title').textContent = `${secondary.title} (${secondary.alias})`;
+      document.getElementById('result-secondary-score').textContent = `${secondary.score.toFixed(2)} คะแนน`;
+      document.getElementById('result-combo-insight').textContent = generateComboInsight(primary.code, secondary.code);
+
+      // แถบเปรียบเทียบ 3 กลุ่มหลักบนการ์ด IG
+      document.getElementById('ig-care-pct').textContent = `${careSharePct}%`;
+      document.getElementById('ig-ind-pct').textContent = `${indSharePct}%`;
+      document.getElementById('ig-biz-pct').textContent = `${bizSharePct}%`;
+
+      document.getElementById('ig-care-bar').style.width = `${careSharePct}%`;
+      document.getElementById('ig-ind-bar').style.width = `${indSharePct}%`;
+      document.getElementById('ig-biz-bar').style.width = `${bizSharePct}%`;
+
+      const igClusterTagline = document.getElementById('ig-cluster-tagline');
+      if (careSharePct >= indSharePct && careSharePct >= bizSharePct) {
+        igClusterTagline.textContent = '🩺 เด่นสายบริบาล: ชอบดูแลคนไข้ สื่อสาร และแก้ปัญหาสุขภาพเฉพาะราย';
+      } else if (indSharePct >= careSharePct && indSharePct >= bizSharePct) {
+        igClusterTagline.textContent = '🔬 เด่นสายอุตสาหการ: ชอบระบบมาตรฐาน ห้องแล็บ และการพัฒนานวัตกรรมยา';
+      } else {
+        igClusterTagline.textContent = '🚀 เด่นสายธุรกิจ/นวัตกรรม/อย.: ชอบสร้างแบรนด์ การตลาด และพัฒนาระบบสุขภาพ';
+      }
+
+      // 2. วาดตารางอันดับคะแนนทศนิยม 2 ตำแหน่งครบทั้ง 8 สายงาน
+      const chartContainer = document.getElementById('all-scores-chart');
+      chartContainer.innerHTML = '';
+
+      const topScore = rankedTracks[0].score || 1;
+      rankedTracks.forEach((track, idx) => {
+        // เทียบความกว้างแถบกับคะแนนสูงสุดทางทฤษฎีของสายนั้น เพื่อให้เห็นสัดส่วนที่แม่นยำ
+        const widthPct = Math.min(100, Math.round((track.score / track.maxPossible) * 100));
+        const isFirst = idx === 0;
+        const isSecond = idx === 1;
+        const diffFromTop = (topScore - track.score).toFixed(2);
+
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-2xl border transition-all ${
+          isFirst
+            ? 'bg-teal-50/70 border-teal-300 shadow-xs'
+            : isSecond
+            ? 'bg-sky-50/40 border-sky-200/80'
+            : 'bg-white/85 border-slate-100'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                isFirst
+                  ? 'bg-teal-600 text-white'
+                  : isSecond
+                  ? 'bg-sky-600 text-white'
+                  : 'bg-slate-100 text-slate-600'
+              }">${idx + 1}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${track.accentHex}"></span>
+              <span class="font-semibold text-slate-800 truncate">${track.title}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                !isFirst
+                  ? `<span class="text-[10px] text-slate-400">(-${diffFromTop})</span>`
+                  : `<span class="text-[10px] font-bold text-teal-700 bg-teal-100/80 px-1.5 py-0.5 rounded-md">อันดับ 1</span>`
+              }
+              <span class="font-bold text-slate-800 tabular-nums">${track.score.toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${track.barColor} rounded-full transition-all duration-700" style="width: ${widthPct}%"></div>
+          </div>
+        `;
+        chartContainer.appendChild(row);
+      });
+
+      // 3. อัปเดตกล่องวิเคราะห์เจาะลึก 3 กลุ่มสายวิชาชีพ
+      document.getElementById('care-intensity-badge').textContent = `${careIntensityPct}%`;
+      document.getElementById('care-intensity-bar').style.width = `${careIntensityPct}%`;
+      document.getElementById('care-raw-score').textContent = careRaw.toFixed(2);
+
+      document.getElementById('ind-intensity-badge').textContent = `${indIntensityPct}%`;
+      document.getElementById('ind-intensity-bar').style.width = `${indIntensityPct}%`;
+      document.getElementById('ind-raw-score').textContent = indRaw.toFixed(2);
+
+      document.getElementById('mea-intensity-badge').textContent = `${meaIntensityPct}%`;
+      document.getElementById('mea-intensity-bar').style.width = `${meaIntensityPct}%`;
+      document.getElementById('mea-raw-score').textContent = meaRaw.toFixed(2);
+
+      const clusterExpBox = document.getElementById('cluster-explanation-box');
+      if (careSharePct >= indSharePct && careSharePct >= bizSharePct) {
+        clusterExpBox.innerHTML = `<strong class="text-teal-800">ภาพรวมของคุณโดดเด่นด้าน "สายบริบาลเภสัชกรรม" (${careSharePct}%)</strong> คุณมีความสุขกับการได้ช่วยเหลือผู้คนแบบตัวต่อตัว มีทักษะการรับฟัง วิเคราะห์อาการ และประยุกต์ใช้ความรู้เรื่องยาให้เหมาะกับคนไข้แต่ละคนอย่างใส่ใจ`;
+      } else if (indSharePct >= careSharePct && indSharePct >= bizSharePct) {
+        clusterExpBox.innerHTML = `<strong class="text-indigo-800">ภาพรวมของคุณโดดเด่นด้าน "สายอุตสาหการเภสัชกรรม" (${indSharePct}%)</strong> คุณถนัดการทำงานเชิงโครงสร้าง รักความแม่นยำ ชอบการทดลองในห้องแล็บ หรือการคุมระบบมาตรฐานการผลิตยาในระดับมหภาค`;
+      } else {
+        clusterExpBox.innerHTML = `<strong class="text-amber-800">ภาพรวมของคุณโดดเด่นด้าน "สายธุรกิจ นวัตกรรม และ อย." (${bizSharePct}%)</strong> คุณมีพลังของนักสื่อสาร นักกลยุทธ์ธุรกิจ และนักพัฒนาระบบสุขภาพยุคใหม่ เหมาะกับการสร้างแบรนด์ การตลาดยา หรือการคุ้มครองผู้บริโภคและ Health Tech`;
+      }
+
+      // บันทึกข้อความสรุปสำหรับปุ่มคัดลอก
+      const userLabel = state.nickname ? `ของ "${state.nickname}"` : 'ของฉัน';
+      state.lastResultSummary = [
+        `💊 ผลแบบทดสอบค้นหาสายเภสัชกรที่ใช่ ${userLabel} (Pharmacy Open House)`,
+        `🏆 สายหลัก: ${primary.title} (${primary.alias}) — ${primary.score.toFixed(2)} คะแนน`,
+        `⚡ สายรองที่ต่อยอดได้: ${secondary.title} (${secondary.score.toFixed(2)} คะแนน)`,
+        `📊 สัดส่วน 3 กลุ่มหลัก: บริบาล ${careSharePct}% | อุตสาหการ ${indSharePct}% | ธุรกิจ/นวัตกรรม/อย. ${bizSharePct}%`,
+        `✨ จุดเด่น: ${primary.strengths}`
+      ].join('\n');
+    }
+
+    /**
+     * สร้างคำแนะนำการจับคู่ระหว่างสายหลักและสายรอง
+     */
+    function generateComboInsight(pCode, sCode) {
+      const pair = [pCode, sCode].sort().join('-');
+      const specialCombos = {
+        'C-H': 'คอมโบสายบริบาลเต็มตัว! เชี่ยวชาญทั้งการดูแลคนไข้เชิงลึกในโรงพยาบาลและการให้คำปรึกษาสุขภาพใกล้ชิดชุมชน',
+        'H-R': 'เหมาะมากสำหรับ “เภสัชกรคลินิกสายวิจัย (Clinical Researcher)” ที่ทำวิจัยควบคู่กับการดูแลผู้ป่วยจริง',
+        'E-R': 'คอมโบสายนวัตกร! สามารถคิดค้นสูตรยา สกินแคร์ หรืออาหารเสริมในห้องแล็บ แล้วปั้นแบรนด์ออกสู่ตลาดได้ด้วยตัวเอง',
+        'P-Q': 'สุดยอดคู่หูสายโรงงาน! เข้าใจทั้งกระบวนการผลิตขนาดใหญ่และการคุมมาตรฐานคุณภาพระดับสากลอย่างเป๊ะทุกขั้นตอน',
+        'C-M': 'นักสื่อสารสุขภาพตัวจริง! อธิบายเรื่องยายากๆ ให้เข้าใจง่าย โน้มน้าวใจเก่ง และสร้างความไว้วางใจได้ยอดเยี่ยม',
+        'E-M': 'สายเลือดนักธุรกิจสุขภาพ! มองเห็นโอกาสทางการตลาด สร้างแบรนด์เก่ง และวางกลยุทธ์การเติบโตได้เฉียบคม',
+        'A-Q': 'ผู้พิทักษ์มาตรฐานความปลอดภัย! แม่นยำทั้งกฎระเบียบ อย. และการตรวจสอบคุณภาพผลิตภัณฑ์ให้ปลอดภัยต่อผู้บริโภค',
+        'A-H': 'เหมาะกับการพัฒนาระบบ Pharmacy Informatics หรือระบบฐานข้อมูลความปลอดภัยด้านยาในโรงพยาบาล'
+      };
+      return specialCombos[pair] || `การผสมผสานจุดแข็งระหว่าง "${CAREER_TRACKS[pCode].title}" และ "${CAREER_TRACKS[sCode].title}" ช่วยเพิ่มมิติการทำงานให้โดดเด่นไม่เหมือนใคร`;
+    }
+
+    /**
+     * คัดลอกข้อความผลลัพธ์ลงคลิปบอร์ด (รองรับ iFrame ด้วย execCommand)
+     */
+    function copyResultToClipboard() {
+      if (!state.lastResultSummary) return;
+
+      const textArea = document.createElement('textarea');
+      textArea.value = state.lastResultSummary;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      textArea.style.top = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast('คัดลอกข้อความผลลัพธ์เรียบร้อยแล้ว!');
+        } else {
+          showToast('ไม่สามารถคัดลอกได้ กรุณาแคปหน้าจอการ์ดแทนนะครับ');
+        }
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้ กรุณาแคปหน้าจอการ์ดแทนนะครับ');
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    /**
+     * แสดง Toast Notification
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    /**
+     * สร้างรายการข้อมูลทั้ง 8 สายงานใน Modal (ไม่มีสีสติกเกอร์ประจำฐาน)
+     */
+    function renderTracksModalContent() {
+      tracksModalList.innerHTML = '';
+      Object.values(CAREER_TRACKS).forEach((track) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white shadow-sm" style="background-color: ${track.accentHex}"></span>
+                <h4 class="font-bold text-slate-800 text-sm sm:text-base">${track.title}</h4>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${track.enTitle} • <span class="text-teal-700 font-medium">${track.alias}</span></p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${track.strengths}</p>
+          <div class="pt-1.5 border-t border-slate-200/60 flex flex-col gap-1 text-[11px]">
+            <div><span class="font-semibold text-teal-700">ทักษะ/วิชาแนะนำ:</span> <span class="text-slate-600">${track.skills}</span></div>
+            <div class="text-slate-400">${track.cluster}</div>
+          </div>
+        `;
+        tracksModalList.appendChild(card);
+      });
+    }
+
+    function openTracksModal() {
+      tracksModal.classList.remove('hidden');
+      tracksModal.classList.add('flex');
+    }
+
+    function closeTracksModal() {
+      tracksModal.classList.add('hidden');
+      tracksModal.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
