@@ -2,6 +2,9 @@
 
 An interactive, scenario-based career exploration tool developed for the **Kasetsart University Faculty of Pharmacy Open House 2026**.
 
+## Project Initiator
+Peerawat Akarachaipak
+
 ## Project Overview
 
 This project introduces prospective pharmacy students to eight distinct career pathways through a structured, 15-question situational assessment. Each question presents a practical scenario that encourages participants to reflect on their interests, personal strengths, preferences, and approaches to different professional situations.
@@ -38,8 +41,3 @@ The assessment covers eight pharmacy career pathways:
 ## Project Link
 
 [Access the Interactive Pharmacy Career Assessment Tool](https://sites.google.com/ku.th/kupharm-oph2026-quiz/)
-
----
-## Project Initiator
-Peerawat Akarachaipak
-*Developed for the Kasetsart University Faculty of Pharmacy Open House 2026.*
