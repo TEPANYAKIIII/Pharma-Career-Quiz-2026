@@ -40,5 +40,6 @@ The assessment covers eight pharmacy career pathways:
 [Access the Interactive Pharmacy Career Assessment Tool](https://sites.google.com/ku.th/kupharm-oph2026-quiz/)
 
 ---
-Project Initiator - Peerawat Akarachaipak -
+## Project Initiator
+Peerawat Akarachaipak
 *Developed for the Kasetsart University Faculty of Pharmacy Open House 2026.*
