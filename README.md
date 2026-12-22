@@ -3,7 +3,9 @@
 An interactive, scenario-based career exploration tool developed for the **Kasetsart University Faculty of Pharmacy Open House 2026**.
 
 ## Project Initiator
+
 Peerawat Akarachaipak
+Pitchat Thanintorn
 
 ## Project Overview
 
