@@ -4,8 +4,8 @@ An interactive, scenario-based career exploration tool developed for the **Kaset
 
 ## Project Initiator
 
-Peerawat Akarachaipak,
-Pitchat Thanintorn
+1. Peerawat Akarachaipak
+2. Pitchat Thanintorn
 
 ## Project Overview
 
