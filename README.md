@@ -42,4 +42,4 @@ The assessment covers eight pharmacy career pathways:
 
 ## Project Link
 
-[Access the Interactive Pharmacy Career Assessment Tool](https://sites.google.com/ku.th/kupharm-oph2026-quiz/)
+[Access the Interactive Pharmacy Career Assessment Tool]((https://pharma-career-quiz-2026.vercel.app/))
