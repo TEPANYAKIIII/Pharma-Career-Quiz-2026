@@ -1,6 +1,6 @@
 # Interactive Pharmacy Career Assessment Tool
 
-An interactive, scenario-based career exploration tool developed for the **Kasetsart University Faculty of Pharmacy Open House 2026**.
+An interactive, scenario-based career exploration tool developed for the **Kasetsart University Faculty of Pharmaceutical Science Open House 2026**.
 
 ## Project Initiator
 
