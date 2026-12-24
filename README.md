@@ -42,4 +42,4 @@ The assessment covers eight pharmacy career pathways:
 
 ## Project Link
 
-[Access the Interactive Pharmacy Career Assessment Tool]((https://pharma-career-quiz-2026.vercel.app/))
+[Access the Interactive Pharmacy Career Assessment Tool](https://sites.google.com/view/pharmacareerquiz/pharma-career-quiz)
